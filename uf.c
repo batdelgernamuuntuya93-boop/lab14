@@ -14,7 +14,7 @@ void uf_init(WeightedUF *p_uf, int n)
 
 int uf_connected(WeightedUF *p_uf, int p, int q)
 {
-	int uf_find(p_uf, int p) == int uf_find(p_uf, int q);
+	return uf_find(p_uf, int p) == int uf_find(p_uf, int q);
 }
 
 int uf_find(WeightedUF *p_uf, int p)
@@ -22,6 +22,7 @@ int uf_find(WeightedUF *p_uf, int p)
 	while (p_uf->id[p] != p) {
         p = p_uf->id[p];
     }
+	return p;
 }
 
 void uf_union(WeightedUF *p_uf, int p, int q)
