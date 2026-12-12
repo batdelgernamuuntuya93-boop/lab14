@@ -14,15 +14,30 @@ void uf_init(WeightedUF *p_uf, int n)
 
 int uf_connected(WeightedUF *p_uf, int p, int q)
 {
-	/* Энд функцийг хэрэгжүүлнэ үү */
+	int uf_find(p_uf, int p) == int uf_find(p_uf, int q);
 }
 
 int uf_find(WeightedUF *p_uf, int p)
 {
-	/* Энд функцийг хэрэгжүүлнэ үү */
+	while (p_uf->id[p] != p) {
+        p = p_uf->id[p];
+    }
 }
 
 void uf_union(WeightedUF *p_uf, int p, int q)
 {
-	/* Энд функцийг хэрэгжүүлнэ үү */
+	int rootP = uf_find(p_uf, p);
+    int rootQ = uf_find(p_uf, q);
+
+    if (rootP == rootQ)
+        return;
+
+    if (p_uf->sz[rootP] < p_uf->sz[rootQ]) {
+        p_uf->id[rootP] = rootQ;
+        p_uf->sz[rootQ] += p_uf->sz[rootP];
+    }
+    else {
+        p_uf->id[rootQ] = rootP;
+        p_uf->sz[rootP] += p_uf->sz[rootQ];
+    }
 }
