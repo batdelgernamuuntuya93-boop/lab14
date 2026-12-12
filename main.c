@@ -6,9 +6,8 @@ int main()
 	scanf("%d%d", &n, &m);
 
 	WeightedUF uf;
-	uf_init(&uf, n * n + 2);          // Нэмэлт 2 хийсвэр оройг нэмнэ.
-	// Цаашаа үргэлжүүлэн бичшнэ үү!
-	// ...
-
+	uf_init(&uf, n * n + 2);          
+	int s = n * n;
+    int t = n * n + 1;
 	return 0;
 }
